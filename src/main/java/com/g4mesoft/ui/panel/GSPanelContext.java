@@ -5,8 +5,7 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.Queue;
 
-import org.lwjgl.glfw.GLFW;
-import org.lwjgl.system.MemoryUtil;
+import org.lwjgl.sdl.SDLMouse;
 
 import com.g4mesoft.ui.panel.event.GSEventDispatcher;
 import com.g4mesoft.ui.panel.event.GSKeyEvent;
@@ -36,7 +35,7 @@ public final class GSPanelContext {
 	private final GSEventDispatcher eventDispatcher;
 
 	private final GSTexture sheetTexture;
-	private final Map<Integer, Long> standardCursors;
+	private final Map<Integer, Long> systemCursors;
 	
 	private final Queue<Runnable> taskQueue;
 	
@@ -49,7 +48,7 @@ public final class GSPanelContext {
 		eventDispatcher = new GSEventDispatcher(screen.getRootPanel());
 
 		sheetTexture = new GSTexture(UI_TEXTURE_IDENTIFIER, 512, 512);
-		standardCursors = new HashMap<>();
+		systemCursors = new HashMap<>();
 	
 		taskQueue = new ArrayDeque<>();
 	}
@@ -169,9 +168,9 @@ public final class GSPanelContext {
 		if (client.gui.screen() == screen)
 			openContent(null);
 		// Destroy the standard cursors
-		for (Long cursorPtr : standardCursors.values())
-			GLFW.glfwDestroyCursor(cursorPtr.longValue());
-		standardCursors.clear();
+		for (Long cursorPtr : systemCursors.values())
+			SDLMouse.SDL_DestroyCursor(cursorPtr.longValue());
+		systemCursors.clear();
 	}
 	
 	private void setContentImpl(GSPanel content) {
@@ -202,41 +201,41 @@ public final class GSPanelContext {
 		
 		switch (cursor) {
 		case DEFAULT:
-			setGLFWCursor(GLFW.GLFW_ARROW_CURSOR);
+			setSystemCursor(SDLMouse.SDL_SYSTEM_CURSOR_DEFAULT);
 			break;
 		case IBEAM:
-			setGLFWCursor(GLFW.GLFW_IBEAM_CURSOR);
+			setSystemCursor(SDLMouse.SDL_SYSTEM_CURSOR_TEXT);
 			break;
 		case CROSSHAIR:
-			setGLFWCursor(GLFW.GLFW_CROSSHAIR_CURSOR);
+			setSystemCursor(SDLMouse.SDL_SYSTEM_CURSOR_CROSSHAIR);
 			break;
 		case HAND:
-			setGLFWCursor(GLFW.GLFW_HAND_CURSOR);
+			setSystemCursor(SDLMouse.SDL_SYSTEM_CURSOR_POINTER);
 			break;
 		case HRESIZE:
-			setGLFWCursor(GLFW.GLFW_HRESIZE_CURSOR);
+			setSystemCursor(SDLMouse.SDL_SYSTEM_CURSOR_EW_RESIZE);
 			break;
 		case VRESIZE:
-			setGLFWCursor(GLFW.GLFW_VRESIZE_CURSOR);
+			setSystemCursor(SDLMouse.SDL_SYSTEM_CURSOR_NS_RESIZE);
 			break;
 		default:
 			throw new IllegalStateException("Unsupported cursor");
 		}
 	}
 	
-	private void setGLFWCursor(int cursorType) {
+	private void setSystemCursor(int cursorType) {
 		long cursorPtr;
 		
-		if (cursorType == GLFW.GLFW_ARROW_CURSOR) {
-			cursorPtr = MemoryUtil.NULL;
-		} else if (standardCursors.containsKey(cursorType)) {
-			cursorPtr = standardCursors.get(cursorType);
+		if (cursorType == SDLMouse.SDL_SYSTEM_CURSOR_DEFAULT) {
+			cursorPtr = SDLMouse.SDL_GetDefaultCursor();
+		} else if (systemCursors.containsKey(cursorType)) {
+			cursorPtr = systemCursors.get(cursorType);
 		} else {
-			cursorPtr = GLFW.glfwCreateStandardCursor(cursorType);
-			standardCursors.put(cursorType, cursorPtr);
+			cursorPtr = SDLMouse.SDL_CreateSystemCursor(cursorType);
+			systemCursors.put(cursorType, cursorPtr);
 		}
 
-		GLFW.glfwSetCursor(client.getWindow().handle(), cursorPtr);
+		SDLMouse.SDL_SetCursor(cursorPtr);
 	}
 	
 	private String getClipboardStringImpl() {

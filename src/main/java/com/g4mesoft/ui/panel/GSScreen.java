@@ -30,6 +30,7 @@ final class GSScreen extends Screen {
 		super.init();
 	
 		rootPanel.setBounds(0, 0, width, height);
+		minecraft.textInputManager().startTextInput(this);
 		
 		setVisibleImpl(true);
 	}
@@ -37,6 +38,8 @@ final class GSScreen extends Screen {
 	@Override
 	public void removed() {
 		super.removed();
+
+		minecraft.textInputManager().stopTextInput(this);
 
 		setVisibleImpl(false);
 	}
@@ -102,19 +105,19 @@ final class GSScreen extends Screen {
 	@Override
 	public boolean keyPressed(KeyEvent input) {
 		if (((GSIKeyboardAccess)minecraft.keyboardHandler).gs_isPreviousEventRepeating()) {
-			GSPanelContext.getEventDispatcher().keyRepeated(input.key(), input.scancode(), input.modifiers());
+			GSPanelContext.getEventDispatcher().keyRepeated(input.keycode(), input.key(), input.modifiers());
 		} else {
-			GSPanelContext.getEventDispatcher().keyPressed(input.key(), input.scancode(), input.modifiers());
+			GSPanelContext.getEventDispatcher().keyPressed(input.keycode(), input.key(), input.modifiers());
 		}
 		return true;
 	}
 
 	@Override
 	public boolean keyReleased(KeyEvent input) {
-		GSPanelContext.getEventDispatcher().keyReleased(input.key(), input.scancode(), input.modifiers());
+		GSPanelContext.getEventDispatcher().keyReleased(input.keycode(), input.key(), input.modifiers());
 		return true;
 	}
-
+	
 	@Override
 	public boolean charTyped(CharacterEvent input) {
 		GSPanelContext.getEventDispatcher().keyTyped(input.codepoint());

@@ -2,8 +2,8 @@ package com.g4mesoft.ui.renderer;
 
 import java.util.function.Consumer;
 
-import com.mojang.blaze3d.PrimitiveTopology;
-import com.mojang.blaze3d.vertex.VertexFormat;
+import com.mojang.renderpearl.api.pipeline.PrimitiveTopology;
+import com.mojang.renderpearl.api.vertex.VertexFormat;
 
 import net.minecraft.client.renderer.rendertype.RenderType;
 
@@ -15,8 +15,16 @@ public interface GSIRenderCollector3D {
 	public static final PrimitiveTopology TRIANGLE_STRIP = PrimitiveTopology.TRIANGLE_STRIP;
 	public static final PrimitiveTopology QUADS          = PrimitiveTopology.QUADS;
 
-	public void submit(PrimitiveTopology drawMode, VertexFormat format, Consumer<GSIRenderer3D> builder);
+	default public void submit(PrimitiveTopology drawMode, VertexFormat format, Consumer<GSIRenderer3D> builder) {
+		submit(drawMode, format, false, builder);
+	}
+
+	default public void submit(RenderType renderType, Consumer<GSIRenderer3D> builder) {
+		submit(renderType, false, builder);
+	}
+
+	public void submit(PrimitiveTopology drawMode, VertexFormat format, boolean alwaysOnTop, Consumer<GSIRenderer3D> builder);
 	
-	public void submit(RenderType renderType, Consumer<GSIRenderer3D> builder);
+	public void submit(RenderType renderType, boolean alwaysOnTop, Consumer<GSIRenderer3D> builder);
 
 }

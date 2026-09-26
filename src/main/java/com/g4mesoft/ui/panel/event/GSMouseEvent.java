@@ -1,6 +1,6 @@
 package com.g4mesoft.ui.panel.event;
 
-import org.lwjgl.glfw.GLFW;
+import org.lwjgl.sdl.SDLMouse;
 
 import com.g4mesoft.ui.panel.GSLocation;
 
@@ -17,23 +17,27 @@ public final class GSMouseEvent extends GSEvent {
 	public static final int FIRST_TYPE = MOUSE_MOVED_TYPE;
 	public static final int LAST_TYPE  = MOUSE_SCROLLED_TYPE;
 	
-	public static final int UNKNOWN_BUTTON = -1;
-	
-	public static final int BUTTON_1 = GLFW.GLFW_MOUSE_BUTTON_1;
-	public static final int BUTTON_2 = GLFW.GLFW_MOUSE_BUTTON_2;
-	public static final int BUTTON_3 = GLFW.GLFW_MOUSE_BUTTON_3;
-	public static final int BUTTON_4 = GLFW.GLFW_MOUSE_BUTTON_4;
-	public static final int BUTTON_5 = GLFW.GLFW_MOUSE_BUTTON_5;
-	public static final int BUTTON_6 = GLFW.GLFW_MOUSE_BUTTON_6;
-	public static final int BUTTON_7 = GLFW.GLFW_MOUSE_BUTTON_7;
-	public static final int BUTTON_8 = GLFW.GLFW_MOUSE_BUTTON_8;
+	public static final int UNKNOWN_BUTTON = 0;
 
-	public static final int BUTTON_LEFT   = GLFW.GLFW_MOUSE_BUTTON_LEFT;
-	public static final int BUTTON_MIDDLE = GLFW.GLFW_MOUSE_BUTTON_MIDDLE;
-	public static final int BUTTON_RIGHT  = GLFW.GLFW_MOUSE_BUTTON_RIGHT;
-	
-	private static final int FIRST_BUTTON = GLFW.GLFW_MOUSE_BUTTON_1;
-	private static final int LAST_BUTTON  = GLFW.GLFW_MOUSE_BUTTON_8;
+	public static final int BUTTON_LEFT   = SDLMouse.SDL_BUTTON_LEFT;
+	public static final int BUTTON_MIDDLE = SDLMouse.SDL_BUTTON_MIDDLE;
+	public static final int BUTTON_RIGHT  = SDLMouse.SDL_BUTTON_RIGHT;
+
+	// Note: SDL numbers middle as 2 and right as 3. BUTTON_2
+	//       and BUTTON_3 are swapped for parity with GLFW,
+	//       so BUTTON_2 is right and BUTTON_3 is middle.
+	public static final int BUTTON_1 = BUTTON_LEFT;
+	public static final int BUTTON_2 = BUTTON_RIGHT;
+	public static final int BUTTON_3 = BUTTON_MIDDLE;
+	public static final int BUTTON_4 = SDLMouse.SDL_BUTTON_X1;
+	public static final int BUTTON_5 = SDLMouse.SDL_BUTTON_X2;
+	// Note: SDL maps buttons beyond X2 on some platforms.
+	public static final int BUTTON_6 = 6;
+	public static final int BUTTON_7 = 7;
+	public static final int BUTTON_8 = 8;
+
+	private static final int FIRST_BUTTON = BUTTON_1;
+	private static final int LAST_BUTTON  = BUTTON_8;
 	
 	/* The type of mouse event */
 	private final int type;
@@ -112,11 +116,11 @@ public final class GSMouseEvent extends GSEvent {
 	}
 
 	public boolean isModifierHeld(int modifier) {
-		return (modifiers & modifier) == modifier;
+		return isModifierHeldImpl(modifiers, modifier);
 	}
 
 	public boolean isAnyModifierHeld(int modifier) {
-		return (modifiers & modifier) != NO_MODIFIERS;
+		return isAnyModifierHeldImpl(modifiers, modifier);
 	}
 	
 	public float getDragX() {

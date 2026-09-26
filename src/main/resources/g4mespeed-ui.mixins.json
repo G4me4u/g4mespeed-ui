@@ -9,7 +9,6 @@
     "client.GSKeyboardHandlerMixin",
     "client.GSLevelRendererMixin",
     "client.GSIGuiGraphicsAccess",
-	"client.GSSubmitNodeCollectionMixin",
 	"client.GSPreparedFrameMixin"
   ],
   "injectors": {

@@ -2,12 +2,12 @@ package com.g4mesoft.ui.renderer;
 
 import java.util.function.Consumer;
 
-import com.g4mesoft.ui.access.client.GSISubmitNodeCollectionAccess;
-import com.mojang.blaze3d.PrimitiveTopology;
 import com.mojang.blaze3d.vertex.DefaultVertexFormat;
 import com.mojang.blaze3d.vertex.PoseStack;
-import com.mojang.blaze3d.vertex.VertexFormat;
+import com.mojang.renderpearl.api.pipeline.PrimitiveTopology;
+import com.mojang.renderpearl.api.vertex.VertexFormat;
 
+import net.minecraft.client.renderer.SubmitNodeCollection;
 import net.minecraft.client.renderer.SubmitNodeStorage;
 import net.minecraft.client.renderer.feature.CustomFeatureRenderer;
 import net.minecraft.client.renderer.feature.phase.SimpleFeatureRenderPhase;
@@ -27,19 +27,20 @@ public class GSBasicRenderCollector3D implements GSIRenderCollector3D {
 	}
 
 	@Override
-	public void submit(PrimitiveTopology drawMode, VertexFormat format, Consumer<GSIRenderer3D> builder) {
+	public void submit(PrimitiveTopology drawMode, VertexFormat format, boolean alwaysOnTop, Consumer<GSIRenderer3D> builder) {
 		if (drawMode == QUADS && format == DefaultVertexFormat.POSITION_COLOR) {
-			submit(GSRenderLayers.POSITION_COLOR_QUADS, builder);
+			submit(GSRenderLayers.POSITION_COLOR_QUADS, alwaysOnTop, builder);
 		} else if (drawMode == LINES && format == DefaultVertexFormat.POSITION_COLOR_NORMAL_LINE_WIDTH) {
-			submit(GSRenderLayers.POSITION_COLOR_NORMAL_LINE_WIDTH_LINES, builder);
+			submit(GSRenderLayers.POSITION_COLOR_NORMAL_LINE_WIDTH_LINES, alwaysOnTop, builder);
 		} else {
 			throw new IllegalArgumentException("Unsupported draw mode and vertex format!");
 		}
 	}
 
 	@Override
-	public void submit(RenderType renderType, Consumer<GSIRenderer3D> builder) {
-		SimpleFeatureRenderPhase phase = ((GSISubmitNodeCollectionAccess)nodeStorage.order(0)).gs_getTransparentLastPhase();
+	public void submit(RenderType renderType, boolean alwaysOnTop, Consumer<GSIRenderer3D> builder) {
+		SubmitNodeCollection collection = nodeStorage.order(0);
+		SimpleFeatureRenderPhase phase = alwaysOnTop ? collection.alwaysOnTopGizmos : collection.afterTerrain;
 		phase.submit(new CustomFeatureRenderer.Submit(dummyPose, renderType, (_, buffer) -> {
 			builder.accept(new GSBasicRenderer3D(renderType, new PoseStack(), buffer));
 		}));

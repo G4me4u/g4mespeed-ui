@@ -3,11 +3,11 @@ package com.g4mesoft.ui.renderer;
 import org.joml.Quaternionf;
 
 import com.g4mesoft.ui.util.GSColorUtil;
-import com.mojang.blaze3d.PrimitiveTopology;
 import com.mojang.blaze3d.vertex.DefaultVertexFormat;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
-import com.mojang.blaze3d.vertex.VertexFormat;
+import com.mojang.renderpearl.api.pipeline.PrimitiveTopology;
+import com.mojang.renderpearl.api.vertex.VertexFormat;
 
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.rendertype.RenderType;
@@ -46,7 +46,7 @@ public class GSBasicRenderer3D implements GSIRenderer3D {
 
 	@Override
 	public void rotate(float rx, float ry, float rz) {
-		poseStack.mulPose(new Quaternionf().rotateXYZ(rx, ry, rz));
+		poseStack.last().rotate(new Quaternionf().rotateXYZ(rx, ry, rz));
 	}
 
 	@Override

@@ -1,6 +1,5 @@
 package com.g4mesoft.ui.mixin.client;
 
-import org.lwjgl.glfw.GLFW;
 import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
@@ -29,7 +28,7 @@ public class GSKeyboardHandlerMixin implements GSIKeyboardAccess {
 	)
 	private void onOnKey(long windowHandle, int action, KeyEvent input, CallbackInfo ci) {
 		if (windowHandle == minecraft.getWindow().handle())
-			gs_prevEventRepeating = (action == GLFW.GLFW_REPEAT);
+			gs_prevEventRepeating = (action == -1);
 	}
 	
 	@Override

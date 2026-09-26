@@ -600,6 +600,7 @@ public class GSTextField extends GSPanel implements GSITextCaretListener, GSITex
 		if (Character.isBmpCodePoint(codePoint)) {
 			char c = (char)codePoint;
 			
+			
 			if (isTypeableCharacter(c)) {
 				boolean wasTextSelected = caret.hasCaretSelection();
 				if (wasTextSelected) {
