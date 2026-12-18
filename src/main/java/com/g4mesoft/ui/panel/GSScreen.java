@@ -52,19 +52,19 @@ final class GSScreen extends Screen {
 	}
 	
 	@Override
-	public void extractBackground(GuiGraphicsExtractor context, int mouseX, int mouseY, float deltaTicks) {
+	public void extractBackground(GuiGraphicsExtractor graphics) {
 		// do nothing.
 	}
 	
 	@Override
-	public void extractRenderState(GuiGraphicsExtractor context, int mouseX, int mouseY, float partialTicks) {
+	public void extractRenderState(GuiGraphicsExtractor graphics) {
 		// Execute scheduled tasks (validate panels etc.)
 		// before rendering.
 		GSPanelContext.executeScheduledTasks();
 		
 		GSIRenderer2D renderer = GSPanelContext.getRenderer();
 		
-		((GSBasicRenderer2D)renderer).begin(context, mouseX, mouseY, width, height);
+		((GSBasicRenderer2D)renderer).begin(graphics, width, height);
 		
 		rootPanel.preRender(renderer);
 		rootPanel.render(renderer);

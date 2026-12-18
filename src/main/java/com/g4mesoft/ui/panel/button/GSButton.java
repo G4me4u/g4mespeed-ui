@@ -76,8 +76,8 @@ public class GSButton extends GSPanel implements GSIMouseListener, GSIKeyListene
 	
 	private int iconSpacing;
 	
-	private SoundEvent clickSound;
-	
+	private Holder<SoundEvent> clickSound;
+
 	public GSButton(String text) {
 		this(null, text);
 	}
@@ -219,7 +219,7 @@ public class GSButton extends GSPanel implements GSIMouseListener, GSIKeyListene
 	
 	protected void playClickSound() {
 		if (clickSound != null)
-			GSPanelContext.playSound(SimpleSoundInstance.forUI(clickSound, 1.0F));
+			GSPanelContext.playSound(SimpleSoundInstance.forUI(clickSound));
 	}
 	
 	public GSIcon getIcon() {
@@ -404,15 +404,11 @@ public class GSButton extends GSPanel implements GSIMouseListener, GSIKeyListene
 		this.iconSpacing = iconSpacing;
 	}
 	
-	public SoundEvent getClickSound() {
+	public Holder<SoundEvent> getClickSound() {
 		return clickSound;
 	}
 
 	public void setClickSound(Holder<SoundEvent> clickSound) {
-		setClickSound(clickSound.value());
-	}
-
-	public void setClickSound(SoundEvent clickSound) {
 		this.clickSound = clickSound;
 	}
 }

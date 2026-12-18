@@ -22,7 +22,7 @@ public abstract class GSAbstractActionPanel extends GSPanel implements GSIMouseL
 	protected abstract void onClicked(int mouseX, int mouseY);
 
 	protected void playClickSound() {
-		GSPanelContext.playSound(SimpleSoundInstance.forUI(SoundEvents.UI_BUTTON_CLICK, 1.0F));
+		GSPanelContext.playSound(SimpleSoundInstance.forUI(SoundEvents.UI_BUTTON_CLICK));
 	}
 	
 	@Override

@@ -12,9 +12,9 @@ import com.g4mesoft.ui.util.GSMathUtil;
 
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.navigation.ScreenRectangle;
 import net.minecraft.client.gui.screens.Screen;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.locale.Language;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.FormattedText;
@@ -57,10 +57,10 @@ public class GSBasicRenderer2D implements GSIRenderer2D {
 		cachedClippedBounds = null;
 	}
 	
-	public void begin(GuiGraphicsExtractor context, int mouseX, int mouseY, int viewportWidth, int viewportHeight) {
+	public void begin(GuiGraphicsExtractor context, int viewportWidth, int viewportHeight) {
 		this.context = context;
-		this.mouseX = mouseX;
-		this.mouseY = mouseY;
+		this.mouseX = context.mouseX();
+		this.mouseY = context.mouseY();
 		this.viewportWidth = viewportWidth;
 		this.viewportHeight = viewportHeight;
 		
@@ -260,14 +260,14 @@ public class GSBasicRenderer2D implements GSIRenderer2D {
 		int x1 = x + texture.getRegionWidth();
 		int y1 = y + texture.getRegionHeight();
 		
-		((GSIGuiGraphicsAccess)context).gs_innerBlit(RenderPipelines.GUI_TEXTURED, sprite,
+		((GSIGuiGraphicsAccess)context).gs_innerBlit(GuiPipeline.TEXTURED, sprite,
 		                                             x, x1, y, y1,
 		                                             texture.getU0(), texture.getU1(), texture.getV0(), texture.getV1(),
 		                                             applyOpacity(color));
 	}
 
 	public void legacyDrawGuiTexture(Identifier texture, int x, int y, int w, int h) {
-		context.blitSprite(RenderPipelines.GUI_TEXTURED, texture, x, y, w, h);
+		context.blitSprite(GuiPipeline.TEXTURED, texture, x, y, w, h);
 	}
 	
 	@Override

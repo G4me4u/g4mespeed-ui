@@ -2,8 +2,8 @@ package com.g4mesoft.ui.renderer;
 
 import java.util.function.Consumer;
 
+import com.mojang.blaze3d.vertex.VertexFormat;
 import com.mojang.renderpearl.api.pipeline.PrimitiveTopology;
-import com.mojang.renderpearl.api.vertex.VertexFormat;
 
 import net.minecraft.client.renderer.rendertype.RenderType;
 
